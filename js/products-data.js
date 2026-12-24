@@ -77,13 +77,13 @@ const PRODUCTS = [
   { id: 1,  name: "فستقی ئەکبەری",                 category: "pistachio", price: 30000, image: "images/products/pistachios/فستقی-ئەکبەری.png",           description: "فستقی ئەکبەری دەرەجە یەک بە تامی عەنتاب",              bestSeller: true,  featured: true },
   { id: 2,  name: "فستقی ئەمریکی برژاو و خوێدار",       category: "pistachio", price: 28000, image: "images/products/pistachios/فستقی-ئەمریکی.png",         description: "برژاوی تەواو لەگەڵ تامی خوێی سووک.",           bestSeller: true,  featured: false },
   { id: 3,  name: "فستقی ئەمریکی ترشکراو",               category: "pistachio", price: 28000, image: "images/products/pistachios/فستقی-ئەمریکی-ترش.png",        description: "فستقی ئەمریکی ترشکراو بەتام و خۆش",         bestSeller: false, featured: true },
-  { id: 4,  name: "فستقی بندقی",              category: "pistachio", price: 28000, image: "images/products/pistachios/فستقی-بندقی.png",       description: "فستقی بندقی بەتامی عەنتاب تامداری خۆش",          bestSeller: false, featured: false },
-  { id: 5,  name: "فستقی بە ناوک",              category: "pistachio", price: 50000, image: "images/products/pistachios/فستقی-ناوک.png",       description: "فستقی بە ناوکی ئێرانی دەرەجە یەک",          bestSeller: false, featured: false },
+  { id: 4,  name: "فستقی بندقی",              category: "pistachio", price: 30000, image: "images/products/pistachios/فستقی-بندقی.png",       description: "فستقی بندقی بەتامی عەنتاب تامداری خۆش",          bestSeller: false, featured: false },
+  { id: 5,  name: "فستقی بە ناوک",              category: "pistachio", price: 44000, image: "images/products/pistachios/فستقی-ناوک.png",       description: "فستقی بە ناوکی ئێرانی دەرەجە یەک",          bestSeller: false, featured: false },
   { id: 6,  name: "فستق حەبید",              category: "pistachio", price: 6000, image: "images/products/pistachios/فستق-حەبید.jpg",       description: "فستق حەبیدی جامبۆ ی دەرەجە یەک",          bestSeller: false, featured: false },
 
   // ================= کشمیش / RAISINS =======================================
-  { id: 7,  name: "مێوژی بێ ناوک",                category: "raisins",   price: 10000, image: "images/products/raisins/مێوژی-بێ-ناوک.png",         description: "مێوژی بێ ناوکی وزپاکستانی قەبارە ١٠٠",                     bestSeller: true,  featured: false },
-  { id: 8,  name: "مێوژی خۆمالی دەرەجە یەک",                category: "raisins",   price: 8000, image: "images/products/raisins/مێوژی-خۆمانی-١.png",         description: "مێوژی خۆمالی بێ دارک سافی دەرەجە یەک",                bestSeller: false, featured: false },
+  { id: 7,  name: "مێوژی بێ ناوک",                category: "raisins",   price: 12000, image: "images/products/raisins/مێوژی-بێ-ناوک.png",         description: "مێوژی بێ ناوکی وزپاکستانی قەبارە ١٠٠",                     bestSeller: true,  featured: false },
+  { id: 8,  name: "مێوژی خۆمالی دەرەجە یەک",                category: "raisins",   price: 7000, image: "images/products/raisins/مێوژی-خۆمانی-١.png",         description: "مێوژی خۆمالی بێ دارک سافی دەرەجە یەک",                bestSeller: false, featured: false },
   { id: 9,  name: "مێوژی خۆمالی دەرەجە دوو",                category: "raisins",   price: 5000, image: "images/products/raisins/مێوژی-خۆمانی-٢.png",         description: "مێوژی خۆمالی بۆ شەربەت دەرەجە یەک",          bestSeller: false, featured: true },
   { id: 10,  name: "مێوژی خۆمالی دەرەجە سێ",              category: "raisins",   price: 4000, image: "images/products/raisins/مێوژی-خۆمانی-٣.png",       description: "مێوژی خۆمالی بۆ شەربەتی بەتام",              bestSeller: false, featured: false },
    { id: 11, name: "مێوژی سۆر",            category: "raisins",       price: 8000, image: "images/products/raisins/مێوژی-سۆر.png",           description: "مێوژی سۆری ئوزپاکستانی شیرین ی دەرەجە یەک",                 bestSeller: false, featured: false },
@@ -104,10 +104,10 @@ const PRODUCTS = [
 
   // ================= سماق / SUMAC ==========================================
 
-  { id: 24, name: "سماقی سپی درشت",     category: "sumac",     price: 15000, image: "images/products/sumacs/سماقی-وردکراو.png",        description: "سماقی سپی دنک درشتی ئاکری دەرەجە یەک",                    bestSeller: false, featured: false },
+  { id: 24, name: "سماقی سپی درشت",     category: "sumac",     price: 16000, image: "images/products/sumacs/سماقی-وردکراو.png",        description: "سماقی سپی دنک درشتی ئاکری دەرەجە یەک",                    bestSeller: false, featured: false },
   { id: 25, name: "سماقی ئاکرێ ١",              category: "sumac",     price: 14000,  image: "images/products/sumacs/سماقی-دنک-١.jpg",       description: "سماقی سۆری دنک ی ئاکرێ ترشو بەلە زەت",            bestSeller: false, featured: false },
-  { id: 26, name: "سماقی ئاکرێ ٢",               category: "sumac",     price: 13000,  image: "images/products/sumacs/سماقی-دنک-٢.jpg",        description: "سماقی سپی دنک ی ئاکرێ ترش",                 bestSeller: false, featured: false },
-  { id: 27, name: "سماقی ئاکرێ ٣",               category: "sumac",     price: 12000,  image: "images/products/sumacs/سماقی-دنک-٣.jpg",        description: "سماقی ترش و بە تام نوێ",                 bestSeller: false, featured: false },
+  { id: 26, name: "سماقی ئاکرێ ٢",               category: "sumac",     price: 12000,  image: "images/products/sumacs/سماقی-دنک-٢.jpg",        description: "سماقی سپی دنک ی ئاکرێ ترش",                 bestSeller: false, featured: false },
+  { id: 27, name: "سماقی ئاکرێ ٣",               category: "sumac",     price: 11000,  image: "images/products/sumacs/سماقی-دنک-٣.jpg",        description: "سماقی ترش و بە تام نوێ",                 bestSeller: false, featured: false },
   
   // ================= چەرەسی تێکەلاو/ MIXED NUTS ============================
   { id: 28, name: "چەرەساتی دەرەجە یەک",         category: "mixed",     price: 24000, image: "images/products/mixeds/چەرەساتی-دەرەجە-یەک.png",        description: "چەرەساتی دەرەجە یەک پێک دێ لە سێ بابەت فستق گازۆ باوی",         bestSeller: true,  featured: true },
