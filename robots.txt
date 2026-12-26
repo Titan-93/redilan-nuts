@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://redilan-nuts.example.com/sitemap.xml
+Sitemap: https://titan-93.github.io/redilan-nuts/sitemap.xml
