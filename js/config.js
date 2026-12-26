@@ -6,6 +6,10 @@
    You only need to edit the values inside quotes " " below.
    ========================================================================= */
 
+// ==========================================
+// WEBSITE CONTACT INFORMATION
+// Update WhatsApp number and contact details here.
+// ==========================================
 const STORE_CONFIG = {
 
   // ---- ناوی فرۆشگا / Store name (shown in the header & footer) ----------
@@ -28,7 +32,7 @@ const STORE_CONFIG = {
   whatsappNumber: "9647505268166",
 
   // ---- ژمارەی تەلەفۆن کە لەسەر پەیجی پەیوەندی نیشان دەدرێت ---------------
-  phoneDisplay: "8166 526 0750",
+  phoneDisplay: "0750 526 8166",
 
   // ---- ناونیشانی فرۆشگا / Store address -----------------------------------
   address: "هەولێر، کوردستان - عێراق",
@@ -46,7 +50,7 @@ const STORE_CONFIG = {
      TODO: SITE_URL — the site's live URL once deployed (used for canonical
      links and Open Graph tags). Update this the moment the domain is live.
      ----------------------------------------------------------------------- */
-  siteUrl: "https://redilan-nuts.example.com",
+  siteUrl: "https://titan-93.github.io/redilan-nuts",
 
   /* -----------------------------------------------------------------------
      PORTFOLIO_URL — لینکی پۆرتفۆلیۆی گەشەپێدەر (Titan-93Dev)، لە فووتەری
