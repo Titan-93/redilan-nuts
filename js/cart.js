@@ -39,7 +39,26 @@ function weightGramsLabel(grams) {
   return grams >= 1000 ? (grams / 1000) + " کیلۆ" : grams + " گرام";
 }
 
+// Only "in-stock" products can be ordered
+function isInStock(product) {
+  return !!product && product.stockStatus === "in-stock";
+}
+
 const Cart = {
+
+  // Drop unavailable items, and refresh names, weights and prices
+  sync() {
+    const before = this.items.length;
+    this.items = this.items.filter(i => isInStock(PRODUCTS.find(p => p.id === i.id)));
+    this.items.forEach(i => {
+      const p = PRODUCTS.find(x => x.id === i.id);
+      i.name = p.name;
+      i.weightLabel = weightGramsLabel(i.weight);
+      i.unitPrice = computeWeightPrice(p.price, i.weight);
+    });
+    if (this.items.length < before) alert(t("بەرهەمی بەردەست نەبوو لە سەبەتەکەت لابرا."));
+    this.save();
+  },
 
   items: [], // { key, id, name, weight, weightLabel, unitPrice, qty }
 
@@ -80,6 +99,7 @@ const Cart = {
 
   // زیادکردنی بەرهەم / Add a product to the cart, at a chosen weight
   add(product, grams) {
+    if (!isInStock(product)) return;
     grams = grams || (typeof STORE_CONFIG !== "undefined" ? STORE_CONFIG.defaultWeightGrams : 1000);
     // کلیلێکی جیاواز بۆ هەر (بەرهەم + کێش)، تاوەکو 250گ و 1کگ ی هەمان
     // بەرهەم وەک دوو دانەی جیاواز لە سەبەتەدا پیشان بدرێن.
@@ -200,11 +220,11 @@ const Cart = {
             <p class="cart-item-price">${this.formatPrice(item.unitPrice)}</p>
           </div>
           <div class="cart-item-qty">
-            <button class="qty-btn" onclick="Cart.decrease('${item.key}')" aria-label="کەمکردنەوە">−</button>
+            <button class="qty-btn" onclick="Cart.decrease('${item.key}')" aria-label="${t("کەمکردنەوە")}">−</button>
             <span class="qty-value">${item.qty}</span>
-            <button class="qty-btn" onclick="Cart.increase('${item.key}')" aria-label="زیادکردن">+</button>
+            <button class="qty-btn" onclick="Cart.increase('${item.key}')" aria-label="${t("زیادکردن")}">+</button>
           </div>
-          <button class="cart-item-remove" onclick="Cart.remove('${item.key}')" aria-label="سڕینەوە">✕</button>
+          <button class="cart-item-remove" onclick="Cart.remove('${item.key}')" aria-label="${t("سڕینەوە")}">✕</button>
         </div>
       `).join("");
     }
@@ -239,6 +259,8 @@ const Cart = {
      ناردنی داواکاری بۆ واتساپ (Build & send WhatsApp order message)
      ----------------------------------------------------------------------- */
   sendOrder() {
+    this.sync();
+    this.renderDrawer();
     if (this.items.length === 0) return;
 
     // خۆشکردنی نرخی خانەکان / Trim + cap the length of each field so a very
@@ -247,17 +269,17 @@ const Cart = {
     const customerPhone = (document.getElementById("customerPhone")?.value || "").trim().slice(0, 40);
     const customerAddress = (document.getElementById("customerAddress")?.value || "").trim().slice(0, 200);
 
-    const lines = ["سڵاو،", "دەمەوێت داواکاری ئەم بەرهەمانە بکەم:", ""];
+    const lines = [t("سڵاو،"), t("دەمەوێت داواکاری ئەم بەرهەمانە بکەم:"), ""];
 
     this.items.forEach(item => {
-      lines.push(`• ${item.name} (${item.weightLabel}) — ${item.qty} دانە — ${this.formatPrice(item.unitPrice * item.qty)}`);
+      lines.push(`• ${item.name} (${item.weightLabel}) — ${item.qty} ${t("دانە")} — ${this.formatPrice(item.unitPrice * item.qty)}`);
     });
 
-    lines.push("", `کۆی گشتی: ${this.formatPrice(this.totalPrice())}`, "");
-    lines.push(`ناو: ${customerName || "..."}`);
-    lines.push(`ژمارەی تەلەفۆن: ${customerPhone || "..."}`);
-    lines.push(`ناونیشان: ${customerAddress || "..."}`, "");
-    lines.push("سوپاس بۆ کات و بایەختان.");
+    lines.push("", `${t("کۆی گشتی")}: ${this.formatPrice(this.totalPrice())}`, "");
+    lines.push(`${t("ناو")}: ${customerName || "..."}`);
+    lines.push(`${t("ژمارەی تەلەفۆن")}: ${customerPhone || "..."}`);
+    lines.push(`${t("ناونیشان")}: ${customerAddress || "..."}`, "");
+    lines.push(t("سوپاس بۆ کات و بایەختان."));
 
     // encodeURIComponent-ـی هەموو نامەکە پێویستە، نەک تەنها هێڵی نوێ، بۆ
     // ئەوەی هیچ نووسینێکی کڕیار (بۆ نموونە &, #, +, %) بەستەرەکە تێکنەدات.
@@ -272,7 +294,7 @@ const Cart = {
 
   init() {
     this.load();
-    this.updateBadge();
+    this.sync();
     this.renderDrawer();
   }
 };
