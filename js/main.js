@@ -66,6 +66,13 @@ function getCategoryLabel(key) {
   return cat ? cat.label : key;
 }
 
+// PRODUCT AVAILABILITY label
+function stockLabel(product) {
+  return isInStock(product)
+    ? `<span class="stock-label in">${t("بەردەستە")}</span>`
+    : `<span class="stock-label out">${t("بەردەست نییە")}</span>`;
+}
+
 // دروستکردنی HTML بۆ یەک کارتی بەرهەم / Build the HTML for one product card
 function buildProductCard(product) {
   const defaultGrams = STORE_CONFIG.defaultWeightGrams;
@@ -78,15 +85,16 @@ function buildProductCard(product) {
 
   return `
     <article class="product-card${product.bestSeller ? " is-best-seller" : ""}" data-category="${product.category}" data-name="${product.name}" data-product-id="${product.id}" data-selected-weight="${defaultOpt.grams}">
-      <div class="product-card-image" data-open-quickview="${product.id}" role="button" tabindex="0" aria-label="بینینی وردەکاری ${product.name}">
+      <div class="product-card-image" data-open-quickview="${product.id}" role="button" tabindex="0" aria-label="${t("بینینی وردەکاری")} ${product.name}">
         <img src="${product.image}" alt="${product.name}" loading="lazy" width="600" height="600">
         <span class="product-card-tag">${getCategoryLabel(product.category)}</span>
-        ${product.bestSeller ? `<span class="best-seller-ribbon">⭐ زۆرترین فرۆشراو</span>` : ""}
+        ${product.bestSeller ? `<span class="best-seller-ribbon">${t("⭐ زۆرترین فرۆشراو")}</span>` : ""}
       </div>
       <div class="product-card-body">
+        ${stockLabel(product)}
         <h3 class="product-card-name" data-open-quickview="${product.id}" role="button" tabindex="0">${product.name}</h3>
         ${product.description ? `<p class="product-card-desc">${product.description}</p>` : ""}
-        <div class="weight-selector" role="group" aria-label="هەڵبژاردنی کێش">
+        <div class="weight-selector" role="group" aria-label="${t("هەڵبژاردنی کێش")}">
           ${weightButtons}
         </div>
         <div class="product-card-footer">
@@ -94,8 +102,8 @@ function buildProductCard(product) {
             <span class="price-value">${formatPrice(computeWeightPrice(product.price, defaultOpt.grams))}</span>
             <span class="price-unit">/ ${defaultOpt.label}</span>
           </div>
-          <button class="btn btn-add" onclick="addProductToCart(this, ${product.id})">
-            <span>زیادکردن</span>
+          <button class="btn btn-add" onclick="addProductToCart(this, ${product.id})" ${isInStock(product) ? "" : "disabled"}>
+            <span>${t("زیادکردن")}</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </div>
@@ -209,7 +217,7 @@ function renderProductsPage() {
   }
   if (activeSearch.trim() !== "") {
     const q = activeSearch.trim().toLowerCase();
-    list = list.filter(p => p.name.toLowerCase().includes(q));
+    list = list.filter(p => p.search.includes(q));
   }
 
   grid.innerHTML = list.map(buildProductCard).join("");
@@ -231,7 +239,7 @@ function buildCategoryFilters() {
   const wrap = document.getElementById("categoryFilters");
   if (!wrap) return;
 
-  const allBtn = `<button class="filter-chip active" data-cat="all">هەموو</button>`;
+  const allBtn = `<button class="filter-chip active" data-cat="all">${t("هەموو")}</button>`;
   const chips = STORE_CONFIG.categories.map(cat =>
     `<button class="filter-chip" data-cat="${cat.key}">
        <img class="filter-chip-icon" src="${cat.image}" alt="" loading="lazy"
@@ -469,9 +477,9 @@ function setupNewsletterForm() {
     const phoneInput = document.getElementById("newsletterPhone");
     const phone = phoneInput.value.trim().slice(0, 20);
     if (!phone) return;
-    const message = encodeURIComponent(`سڵاو، دەمەوێت بەشداری لیستی هەواڵی بەرهەمی نوێ و داشکاندنەکان بم.\nژمارەی واتساپم: ${phone}`);
+    const message = encodeURIComponent(`${t("سڵاو، دەمەوێت بەشداری لیستی هەواڵی بەرهەمی نوێ و داشکاندنەکان بم.")}\n${t("ژمارەی واتساپم:")} ${phone}`);
     window.open(`https://wa.me/${STORE_CONFIG.whatsappNumber}?text=${message}`, "_blank", "noopener");
-    if (note) note.textContent = "سوپاس! تەنها پەیامەکەت بنێرە بۆ واتساپ بۆ تەواوکردنی بەشداربوون.";
+    if (note) note.textContent = t("سوپاس! تەنها پەیامەکەت بنێرە بۆ واتساپ بۆ تەواوکردنی بەشداربوون.");
     form.reset();
   });
 }
@@ -490,13 +498,13 @@ function buildProductModalContent(product) {
   const related = PRODUCTS.filter(p => p.category === product.category && p.id !== product.id).slice(0, 3);
   const relatedHtml = related.length ? `
     <div class="product-modal-related">
-      <h3>بەرهەمی هاوشێوە</h3>
+      <h3>${t("بەرهەمی هاوشێوە")}</h3>
       <div class="related-products-row">
         ${related.map(r => `
           <button type="button" class="related-product-card" onclick="openProductModal(${r.id})">
             <img src="${r.image}" alt="${r.name}" loading="lazy">
             <span class="rp-name">${r.name}</span>
-            <span class="rp-price">${formatPrice(r.price)} / کگ</span>
+            <span class="rp-price">${formatPrice(r.price)} / ${t("کگ")}</span>
           </button>
         `).join("")}
       </div>
@@ -510,15 +518,16 @@ function buildProductModalContent(product) {
       </div>
       <div class="product-modal-body">
         <h2 id="productModalTitle">${product.name}</h2>
+        ${stockLabel(product)}
         ${product.description ? `<p class="product-card-desc">${product.description}</p>` : ""}
-        <div class="weight-selector" role="group" aria-label="هەڵبژاردنی کێش" data-modal-weight-group data-selected-weight="${defaultOpt.grams}">${weightButtons}</div>
+        <div class="weight-selector" role="group" aria-label="${t("هەڵبژاردنی کێش")}" data-modal-weight-group data-selected-weight="${defaultOpt.grams}">${weightButtons}</div>
         <div class="product-card-footer" style="margin-top:16px;">
           <div class="product-card-price">
             <span class="price-value" data-modal-price>${formatPrice(computeWeightPrice(product.price, defaultOpt.grams))}</span>
             <span class="price-unit" data-modal-unit>/ ${defaultOpt.label}</span>
           </div>
-          <button class="btn btn-add" onclick="addProductToCartFromModal(${product.id})">
-            <span>زیادکردن</span>
+          <button class="btn btn-add" onclick="addProductToCartFromModal(${product.id})" ${isInStock(product) ? "" : "disabled"}>
+            <span>${t("زیادکردن")}</span>
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
           </button>
         </div>
