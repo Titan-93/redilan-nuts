@@ -1,7 +1,17 @@
 <!DOCTYPE html>
-<html lang="ckb" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8">
+  <script>
+    // Language + direction (English is the default)
+    (function () {
+      var l = new URLSearchParams(location.search).get("lang");
+      try { if (l) localStorage.setItem("lang", l); else l = localStorage.getItem("lang"); } catch (e) {}
+      if (l !== "ku" && l !== "ar") l = "en";
+      document.documentElement.lang = l === "ku" ? "ckb" : l;
+      document.documentElement.dir = l === "en" ? "ltr" : "rtl";
+    })();
+  </script>
   <script>
     // دانانی دۆخی تاریک/ڕووناک پێش بارکردنی CSS بۆ ڕێگریکردن لە چرپەی هەڵە
     // Set the theme before CSS loads, to avoid a flash of the wrong theme
@@ -16,19 +26,19 @@
   <title>پەیوەندی | چەرەساتی رێ دیلان</title>
   <meta name="description" content="پەیوەندیمان پێوە بکە لە ڕێگەی واتساپ، تەلەفۆن، فەیسبووک یان ئینستاگرام.">
   <meta name="theme-color" content="#0B3E8C">
-  <link rel="canonical" href="https://redilan-nuts.example.com/peywendi.html">
+  <link rel="canonical" href="https://titan-93.github.io/redilan-nuts/peywendi.html">
   <link rel="icon" type="image/png" href="images/logo-icon.png">
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="چەرەساتی رێ دیلان">
   <meta property="og:title" content="پەیوەندی | چەرەساتی رێ دیلان">
   <meta property="og:description" content="پەیوەندیمان پێوە بکە لە ڕێگەی واتساپ، تەلەفۆن، فەیسبووک یان ئینستاگرام.">
-  <meta property="og:image" content="https://redilan-nuts.example.com/images/logo-icon.png">
-  <meta property="og:url" content="https://redilan-nuts.example.com/peywendi.html">
+  <meta property="og:image" content="https://titan-93.github.io/redilan-nuts/images/logo-icon.png">
+  <meta property="og:url" content="https://titan-93.github.io/redilan-nuts/peywendi.html">
   <meta property="og:locale" content="ckb_IQ">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="پەیوەندی | چەرەساتی رێ دیلان">
-  <meta name="twitter:image" content="https://redilan-nuts.example.com/images/logo-icon.png">
+  <meta name="twitter:image" content="https://titan-93.github.io/redilan-nuts/images/logo-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -192,6 +202,7 @@
 
   <script src="js/config.js"></script>
   <script src="js/products-data.js"></script>
+  <script src="js/translations.js"></script>
   <script src="js/cart.js"></script>
   <script src="js/main.js"></script>
   <script>
