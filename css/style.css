@@ -931,3 +931,29 @@ html[data-theme="dark"] .lang-select { border-color: #8DB4FF; }
 }
 html[data-theme="dark"] .site-header .logo-mark { background: #fff; }
 html[data-theme="dark"] .nav-actions .nav-cart-btn { background: #E6EFFF; }
+
+/* =========================================================================
+   DARK MODE BUTTON COLOURS  -  EDIT HERE
+   Change only the colour codes (#......) below, save, and refresh the page.
+   These affect DARK mode only. Keep strong contrast between a button's
+   background and its text (light on dark, or dark on light).
+   ========================================================================= */
+html[data-theme="dark"] {
+  --add-bg: #FFC45C;        /* "Add" button: background            */
+  --add-text: #10182B;      /* "Add" button: text and + icon       */
+  --add-hover: #FFD68A;     /* "Add" button: when mouse is over it */
+  --add-off-bg: #3A465C;    /* "Add" when OUT OF STOCK: background */
+  --add-off-text: #C3CBDA;  /* "Add" when OUT OF STOCK: text       */
+  --btn-bg: #2F6FED;        /* other blue buttons and selected weight/category */
+  --btn-text: #FFFFFF;      /* their text                          */
+}
+html[data-theme="dark"] .btn-add { background: var(--add-bg); color: var(--add-text); }
+html[data-theme="dark"] .btn-add:hover { background: var(--add-hover); }
+html[data-theme="dark"] .btn-add:disabled { background: var(--add-off-bg); color: var(--add-off-text); opacity: 1; transform: none; }
+html[data-theme="dark"] .btn-primary,
+html[data-theme="dark"] .weight-btn.active,
+html[data-theme="dark"] .filter-chip.active,
+html[data-theme="dark"] .cart-badge,
+html[data-theme="dark"] .floating-cart-btn.mobile-only { background: var(--btn-bg); border-color: var(--btn-bg); color: var(--btn-text); }
+html[data-theme="dark"] .btn-outline { color: #B9D0FF; }
+html[data-theme="dark"] .btn-whatsapp { color: #06210F; }
